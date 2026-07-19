@@ -120,22 +120,3 @@ jobs:
         run: |
           docker tag eureka-service:latest ghcr.io/devsecops-microservices/eureka-service:latest
           docker push ghcr.io/devsecops-microservices/eureka-service:latest
-
-      - name: Deploy eureka-service
-        run: |
-          docker stop eureka-service || true
-          docker rm eureka-service || true
-          docker pull ghcr.io/devsecops-microservices/eureka-service:latest
-          docker run -d \
-            --name eureka-service \
-            -p 8761:8761 \
-            --restart unless-stopped \
-            -e SPRING_PROFILES_ACTIVE=docker \
-            ghcr.io/devsecops-microservices/eureka-service:latest
-          sleep 15
-          echo "eureka-service deployed successfully"
-
-      - name: Verify deployment
-        run: |
-          docker ps | grep eureka-service
-          echo "Container is running"
