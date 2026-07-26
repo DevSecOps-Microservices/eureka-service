@@ -123,8 +123,8 @@ jobs:
         run: |
           IMAGE_TAG=v1.${{ github.run_number }}-${GITHUB_SHA::7}
 
-          docker tag service-incident:latest ghcr.io/devsecops-microservices/eureka-service:latest
-          docker tag service-incident:latest ghcr.io/devsecops-microservices/eureka-service:${IMAGE_TAG}
+          docker tag eureka-service:latest ghcr.io/devsecops-microservices/eureka-service:latest
+          docker tag eureka-service:latest ghcr.io/devsecops-microservices/eureka-service:${IMAGE_TAG}
 
           docker push ghcr.io/devsecops-microservices/eureka-service:latest
           docker push ghcr.io/devsecops-microservices/eureka-service:${IMAGE_TAG}
